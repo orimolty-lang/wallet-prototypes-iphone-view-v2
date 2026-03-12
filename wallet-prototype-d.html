@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prototype D — Fintech Motion</title>
+  <style>
+    :root{--bg:#07090f;--ink:#f5f8ff;--muted:#8993ab;--line:#21293c;--acc:#80a6ff}
+    *{box-sizing:border-box}body{margin:0;min-height:100svh;background:#05070c;color:var(--ink);font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;display:grid;place-items:center}
+    .app{width:min(430px,100vw);min-height:100svh;padding:18px;background:radial-gradient(120% 70% at 20% -15%,#24428566,transparent 48%),var(--bg)}
+    .top{display:flex;justify-content:space-between;align-items:center}
+    .btn{width:35px;height:35px;border-radius:50%;border:1px solid var(--line);background:#111727;display:grid;place-items:center;color:#a6b2ce}
+
+    .bal{margin:20px 0 12px;text-align:center}
+    .bal .tag{color:#9aa6c3;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+    .bal .num{font-size:60px;font-weight:650;letter-spacing:-.03em;margin-top:4px}
+    .delta{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid #21442d;border-radius:99px;background:#0f2016;color:#7fdd9f;font-size:13px}
+
+    .graph{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:12px;background:#0d111b}
+    svg{width:100%;height:90px;display:block}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+    .tab{padding:8px;border:1px solid #22304c;border-radius:11px;background:#10182c;color:#abc0f4;text-align:center;font-size:12px;cursor:pointer}
+    .tab:not(.on){background:#0e131f;color:#7582a2;border-color:#1d2434}
+
+    .actions{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .act{border:1px solid var(--line);background:#0f1422;border-radius:14px;padding:11px 4px;text-align:center;font-size:13px;cursor:pointer;transition:.18s}
+    .act:hover{transform:translateY(-2px);border-color:#3b4d72}.act b{display:block;color:var(--acc);font-size:17px;margin-bottom:4px}
+
+    .panel{margin-top:14px;display:grid;gap:10px}
+    .row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:14px;background:#0d121d}
+    .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#16284f}
+    .txt h4{margin:0;font-size:16px}.txt p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    .pulse{width:9px;height:9px;border-radius:50%;background:#7bd9a1;box-shadow:0 0 0 0 #7bd9a1aa;animation:pulse 2s infinite}
+    @keyframes pulse{to{box-shadow:0 0 0 12px #7bd9a100}}
+
+    .footer{margin-top:14px;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:repeat(5,1fr);overflow:hidden;background:#0c1019}
+    .footer div{height:42px;display:grid;place-items:center;color:#7782a0;border-right:1px solid #1a2131}.footer div:last-child{border-right:0}.footer .on{background:#141f35;color:#98b4ff}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="top"><div class="btn">☰</div><div class="btn">⚙</div></div>
+
+    <section class="bal">
+      <div class="tag">Total Balance</div>
+      <div class="num" id="balance">$0.15</div>
+      <div class="delta">▲ +2.4% today</div>
+    </section>
+
+    <section class="graph">
+      <svg viewBox="0 0 300 90" fill="none">
+        <path d="M0 64 C35 30,56 72,90 46 C118 24,150 42,182 34 C217 26,245 56,300 18" stroke="#8aaeff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M0 89 L0 64 C35 30,56 72,90 46 C118 24,150 42,182 34 C217 26,245 56,300 18 L300 89 Z" fill="url(#g)"/>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#79a1ff55"/><stop offset="1" stop-color="#79a1ff00"/></linearGradient></defs>
+      </svg>
+      <div class="tabs">
+        <div class="tab on" data-val="0.15">1D</div><div class="tab" data-val="0.18">1W</div><div class="tab" data-val="0.22">1M</div><div class="tab" data-val="0.41">YTD</div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <div class="act"><b>▦</b>Buy</div><div class="act"><b>↓</b>Receive</div><div class="act"><b>↑</b>Send</div><div class="act"><b>⇄</b>Swap</div>
+    </section>
+
+    <section class="panel">
+      <article class="row"><div class="ic">📊</div><div class="txt"><h4>Perps</h4><p>Low latency execution</p></div><div class="pulse"></div></article>
+      <article class="row" style="background:#131127;border-color:#2b2450"><div class="ic" style="background:#2f245f">🔮</div><div class="txt"><h4>Prediction</h4><p>Interactive market outcomes</p></div><div>›</div></article>
+    </section>
+
+    <nav class="footer"><div class="on">⌂</div><div>⌕</div><div>◉</div><div>◎</div><div>☆</div></nav>
+  </main>
+<script>
+  const tabs=[...document.querySelectorAll('.tab')], bal=document.getElementById('balance');
+  tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.remove('on'));t.classList.add('on');
+    const target=Number(t.dataset.val);const cur=Number(bal.textContent.replace('$',''));let i=0;
+    const step=(target-cur)/18;const anim=setInterval(()=>{i++; const v=(cur+step*i).toFixed(2); bal.textContent='$'+v; if(i>=18) clearInterval(anim);},16);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wallet Prototype A — Orbit</title>
+  <style>
+    :root {
+      --bg: #07080c;
+      --panel: #0f1219;
+      --soft: #171b24;
+      --ink: #f2f4f8;
+      --muted: #8d94a3;
+      --blue: #5b8dff;
+      --line: #232a37;
+      --ok: #79d4a5;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(90% 70% at 50% 0%, #11172a 0%, var(--bg) 45%), var(--bg);
+      font-family: Inter, ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    .phone {
+      width: min(420px, 100vw);
+      min-height: 100svh;
+      padding: 20px 18px 26px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #070912 0%, #080a0f 100%);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: #111726;
+      color: #b9c2d8;
+      border: 1px solid #1d2535;
+      font-size: 14px;
+    }
+
+    .balance-zone {
+      margin-top: 8px;
+      text-align: center;
+      position: relative;
+      padding: 22px 0 10px;
+    }
+
+    .ring {
+      width: 106px;
+      aspect-ratio: 1;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 28%, #83a8ff 0 22%, #4f7ef7 48%, #3059c9 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 7px rgba(91,141,255,.12), 0 16px 40px rgba(36,82,212,.35);
+      font-size: 30px;
+    }
+
+    .label { color: var(--muted); font-size: 15px; letter-spacing: .01em; }
+    .balance { font-size: clamp(50px, 10vw, 62px); font-weight: 650; margin: 8px 0 0; }
+
+    .orbit-actions {
+      margin: 20px 0 10px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #0e121b, #0a0d14);
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .act {
+      border: 0;
+      background: transparent;
+      color: #d6dbea;
+      border-radius: 18px;
+      padding: 10px 6px 8px;
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .act i {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid #273047;
+      display: grid;
+      place-items: center;
+      color: #afbcda;
+      font-style: normal;
+      font-size: 12px;
+    }
+
+    .act.primary {
+      background: linear-gradient(180deg, #172238, #111a2f);
+      color: #fff;
+    }
+
+    .row {
+      margin: 22px 2px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .switch {
+      width: 50px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--blue);
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+    }
+
+    .switch::after {
+      content: "";
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      top: 3px;
+      right: 3px;
+    }
+
+    .empty {
+      margin: 44px 0 30px;
+      text-align: center;
+      color: #687189;
+      font-size: 31px;
+      letter-spacing: -.01em;
+      line-height: 1.2;
+    }
+
+    .empty a { color: #7aa0ff; text-decoration: none; display: inline-block; margin-top: 4px; font-size: 34px; }
+
+    .stack { display: grid; gap: 14px; }
+
+    .card {
+      border-radius: 22px;
+      padding: 16px;
+      border: 1px solid #1f2740;
+      background:
+        radial-gradient(120% 120% at 0% 0%, rgba(91,141,255,.18), transparent 48%),
+        linear-gradient(180deg, #0f1a31, #0b1222);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card h3 { margin: 0; font-size: 30px; font-weight: 620; letter-spacing: -.01em; }
+    .card p { margin: 4px 0 0; color: #93a0bc; font-size: 22px; }
+    .card b { color: #8ea9ff; font-size: 32px; }
+
+    .nav {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #0d1018;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .nav div {
+      height: 36px;
+      border-radius: 99px;
+      display: grid;
+      place-items: center;
+      color: #8791a9;
+      font-size: 18px;
+    }
+
+    .nav .on {
+      background: #16233f;
+      color: #89adff;
+      border: 1px solid #254479;
+    }
+  </style>
+</head>
+<body>
+  <main class="phone">
+    <section class="topbar">
+      <div class="dot">⏱</div>
+      <div class="dot">⚙</div>
+    </section>
+
+    <section class="balance-zone">
+      <div class="ring">🍊</div>
+      <div class="label">Main Wallet</div>
+      <div class="balance">$0.15</div>
+    </section>
+
+    <section class="orbit-actions">
+      <button class="act primary"><i>▤</i>Buy</button>
+      <button class="act"><i>↓</i>Receive</button>
+      <button class="act"><i>↑</i>Send</button>
+      <button class="act"><i>⇄</i>Convert</button>
+    </section>
+
+    <div class="row">
+      <span>Hide dust (&lt;$0.10)</span>
+      <span class="switch"></span>
+    </div>
+
+    <section class="empty">
+      No tokens yet<br/>
+      <a href="#">Deposit to begin</a>
+    </section>
+
+    <section class="stack">
+      <article class="card">
+        <div>
+          <h3>Perps</h3>
+          <p>High leverage, strict controls</p>
+        </div>
+        <b>›</b>
+      </article>
+      <article class="card" style="background: radial-gradient(120% 120% at 0% 0%, rgba(179,112,255,.16), transparent 48%), linear-gradient(180deg, #151432, #0f1025); border-color:#2c2750;">
+        <div>
+          <h3>Prediction</h3>
+          <p>Event markets & outcomes</p>
+        </div>
+        <b style="color:#c6a0ff;">›</b>
+      </article>
+    </section>
+
+    <nav class="nav">
+      <div class="on">⌂</div>
+      <div>⌕</div>
+      <div>◉</div>
+      <div>◎</div>
+      <div>☆</div>
+    </nav>
+  </main>
+</body>
+</html>

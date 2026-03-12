@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wallet Prototype B — Spine</title>
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --ink: #f4f5f7;
+      --mute: #9096a3;
+      --line: #21242d;
+      --chip: #131620;
+      --blue: #5d87ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: #060708;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-family: Inter, ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .screen {
+      width: min(420px, 100vw);
+      min-height: 100svh;
+      background:
+        linear-gradient(180deg, rgba(93,135,255,.08), transparent 18%),
+        var(--bg);
+      position: relative;
+      padding: 18px 16px 24px 22px;
+      overflow: hidden;
+    }
+
+    .spine {
+      position: absolute;
+      left: 8px;
+      top: 58px;
+      bottom: 86px;
+      width: 2px;
+      background: linear-gradient(180deg, #24304a, #1a1d26);
+    }
+
+    .spine::before,
+    .spine::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #26304a;
+      border: 1px solid #32405f;
+    }
+
+    .spine::before { top: -4px; }
+    .spine::after { bottom: -4px; }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-left: 8px;
+      margin-bottom: 22px;
+    }
+
+    .wallet-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 540;
+    }
+
+    .wallet-id i {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(160deg, #5a89ff, #3f62bf);
+      box-shadow: 0 8px 24px rgba(71,116,255,.36);
+      font-style: normal;
+    }
+
+    .icons { display: flex; gap: 8px; }
+    .icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #11131a;
+      color: #b8bfd1;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+
+    .balance {
+      margin: 8px 0 20px 8px;
+      letter-spacing: -.02em;
+    }
+
+    .balance small {
+      display: block;
+      color: var(--mute);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .balance h1 {
+      margin: 0;
+      font-size: clamp(50px, 11vw, 66px);
+      font-weight: 670;
+      line-height: 1;
+    }
+
+    .actions {
+      margin-left: 8px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #0d1016;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.2fr .9fr .9fr .9fr;
+    }
+
+    .actions button {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid #1f2430;
+      background: transparent;
+      color: #d2d8e6;
+      padding: 12px 8px;
+      font: inherit;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .actions button:last-child { border-right: 0; }
+    .actions .lead { background: linear-gradient(180deg, #182238, #131b2f); color: #fff; }
+
+    .toggle {
+      margin: 16px 0 24px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--mute);
+      font-size: 15px;
+    }
+
+    .knob {
+      width: 44px;
+      height: 25px;
+      border-radius: 999px;
+      background: var(--blue);
+      position: relative;
+    }
+
+    .knob::after {
+      content: "";
+      position: absolute;
+      right: 3px;
+      top: 3px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .blank {
+      margin: 30px 8px 24px;
+      border: 1px dashed #212733;
+      border-radius: 20px;
+      min-height: 132px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #788198;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .blank a { color: #83a5ff; text-decoration: none; }
+
+    .lane {
+      display: grid;
+      gap: 12px;
+      margin-left: 8px;
+    }
+
+    .module {
+      background: #0e1320;
+      border: 1px solid #20273a;
+      border-radius: 16px;
+      padding: 13px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: #142040;
+    }
+
+    .module h4 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 620;
+    }
+
+    .module p {
+      margin: 2px 0 0;
+      color: #96a1b9;
+      font-size: 13px;
+    }
+
+    .chev { color: #66708a; font-size: 20px; }
+
+    .dock {
+      margin: 18px 8px 0;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #0d1017;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      overflow: hidden;
+    }
+
+    .dock div {
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: #7f879e;
+      font-size: 18px;
+      border-right: 1px solid #1b202b;
+    }
+
+    .dock div:last-child { border-right: 0; }
+    .dock .active {
+      color: #92b0ff;
+      background: #141d33;
+    }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <div class="spine"></div>
+
+    <header class="top">
+      <div class="wallet-id"><i>🍊</i> Wallet</div>
+      <div class="icons">
+        <div class="icon">◷</div>
+        <div class="icon">⚙</div>
+      </div>
+    </header>
+
+    <section class="balance">
+      <small>Total balance</small>
+      <h1>$0.15</h1>
+    </section>
+
+    <section class="actions">
+      <button class="lead">▦ Buy</button>
+      <button>↓ Receive</button>
+      <button>↑ Send</button>
+      <button>⇄ Swap</button>
+    </section>
+
+    <section class="toggle">
+      <span>Hide small balances (&lt;$0.10)</span>
+      <span class="knob"></span>
+    </section>
+
+    <section class="blank">
+      <div>
+        No tokens yet<br />
+        <a href="#">Deposit to get started</a>
+      </div>
+    </section>
+
+    <section class="lane">
+      <article class="module">
+        <div class="badge">📊</div>
+        <div>
+          <h4>Perps</h4>
+          <p>Trade perpetual futures</p>
+        </div>
+        <div class="chev">›</div>
+      </article>
+
+      <article class="module" style="background:#131127;border-color:#2b2450;">
+        <div class="badge" style="background:#2d2358;">🔮</div>
+        <div>
+          <h4>Prediction Markets</h4>
+          <p>Bet on real-world events</p>
+        </div>
+        <div class="chev">›</div>
+      </article>
+    </section>
+
+    <nav class="dock">
+      <div class="active">⌂</div>
+      <div>⌕</div>
+      <div>🤖</div>
+      <div>◍</div>
+      <div>☆</div>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prototype E — Monolith</title>
+  <style>
+    :root{--bg:#090909;--ink:#f4f4f2;--muted:#9a9a95;--line:#232321;--gold:#ccb38a}
+    *{box-sizing:border-box}body{margin:0;min-height:100svh;background:#060606;color:var(--ink);font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;display:grid;place-items:center}
+    .app{width:min(430px,100vw);min-height:100svh;padding:16px;background:linear-gradient(165deg,#0d0d0c 0%,#0a0a0a 40%,#080808 100%)}
+
+    .frame{border:1px solid #2a2a28;border-radius:24px;overflow:hidden;background:#0d0d0c}
+    .top{padding:16px 14px;border-bottom:1px solid #1f1f1d;display:flex;justify-content:space-between;align-items:center}
+    .pill{font-size:12px;padding:6px 10px;border:1px solid #34332f;border-radius:999px;color:#c8c5be}
+
+    .hero{position:relative;padding:20px 14px 16px;overflow:hidden}
+    .hero:before{content:"";position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;background:conic-gradient(from 220deg,#e0c59a18,#7e694812,#e0c59a22,#0000);transform:rotate(8deg)}
+    .hero h1{margin:0;font-size:58px;letter-spacing:-.03em;font-weight:640}
+    .hero p{margin:4px 0 0;color:var(--muted)}
+
+    .slash{height:54px;position:relative;border-top:1px solid #1f1f1d;border-bottom:1px solid #1f1f1d;background:#0a0a0a}
+    .slash:before{content:"";position:absolute;inset:-20px -30px;background:linear-gradient(110deg,transparent 40%,#181816 40%,#181816 56%,transparent 56%)}
+
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid #1f1f1d}
+    .cell{padding:14px;border-right:1px solid #1f1f1d;min-height:86px;display:flex;flex-direction:column;justify-content:space-between}
+    .cell:nth-child(2n){border-right:0}
+    .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8f8e88}
+    .v{font-size:20px;color:#e9e7df}
+
+    .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px}
+    .a{border:1px solid #2b2a27;background:#121210;border-radius:10px;padding:11px 6px;text-align:center;color:#dbd8cf;font-size:12px}.a b{display:block;color:var(--gold);font-size:17px;margin-bottom:4px}
+
+    .mods{display:grid;gap:8px;padding:0 14px 14px}
+    .mod{border:1px solid #2a2926;border-radius:12px;padding:11px 12px;background:#10100f;display:flex;justify-content:space-between;align-items:center}
+    .mod strong{font-size:15px}.mod span{color:#898882;font-size:13px}
+
+    .dock{margin-top:12px;border:1px solid #262623;border-radius:12px;display:grid;grid-template-columns:repeat(5,1fr);overflow:hidden;background:#0f0f0e}
+    .dock div{height:40px;display:grid;place-items:center;color:#7d7b74;border-right:1px solid #1e1e1c}.dock div:last-child{border-right:0}.dock .on{color:#e4cfab;background:#171614}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="frame">
+      <header class="top"><div class="pill">Wallet • Prime</div><div class="pill">Settings</div></header>
+      <section class="hero"><h1>$0.15</h1><p>Available balance</p></section>
+      <div class="slash"></div>
+
+      <section class="grid">
+        <div class="cell"><div class="k">Today</div><div class="v">+2.1%</div></div>
+        <div class="cell"><div class="k">Open Orders</div><div class="v">0</div></div>
+        <div class="cell"><div class="k">Risk Level</div><div class="v">Moderate</div></div>
+        <div class="cell"><div class="k">Network</div><div class="v">Base</div></div>
+      </section>
+
+      <section class="actions"><div class="a"><b>▦</b>Buy</div><div class="a"><b>↓</b>Receive</div><div class="a"><b>↑</b>Send</div><div class="a"><b>⇄</b>Swap</div></section>
+
+      <section class="mods">
+        <article class="mod"><div><strong>Perps</strong><br><span>Directional leverage</span></div><div>›</div></article>
+        <article class="mod"><div><strong>Prediction</strong><br><span>Binary & scalar markets</span></div><div>›</div></article>
+      </section>
+    </section>
+
+    <nav class="dock"><div class="on">⌂</div><div>⌕</div><div>◉</div><div>◎</div><div>☆</div></nav>
+  </main>
+</body>
+</html>
